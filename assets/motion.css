@@ -1,0 +1,21 @@
+/* Keep native navigation, scrolling, history and keyboard behavior. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: page-depart .18s ease-in both; }
+  ::view-transition-new(root) { animation: page-arrive .38s cubic-bezier(.2,.65,.35,1) both; }
+  .pageintro, .hero-shell, .profile { animation: content-arrive .45s ease-out both; }
+  @supports (animation-timeline: view()) {
+    .lens, .project-section, .publication-group, .profilegroup {
+      animation: section-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 20%;
+    }
+  }
+}
+@keyframes page-depart { to { opacity: 0; } }
+@keyframes page-arrive { from { opacity: .1; transform: translateY(8px); } }
+@keyframes section-arrive { from { opacity: .8; transform: translateY(8px); } }
+@keyframes content-arrive { from { opacity: .7; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
